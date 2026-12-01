@@ -126,7 +126,9 @@ window.DKR_CATALOGUE = {
         { id: 'm30',  nom: '+30M GTA$',  detail: '+30 000 000$',  delai: '24h',     prix: 7,  prixPromo: 6 },
         { id: 'm50',  nom: '+50M GTA$',  detail: '+50 000 000$',  delai: '48h',     prix: 10, prixPromo: 8 },
         { id: 'm100', nom: '+100M GTA$', detail: '+100 000 000$', delai: '4 jours', prix: 18, prixPromo: 14 },
-        { id: 'm200', nom: '+200M GTA$', detail: '+200 000 000$', delai: '7 jours', prix: 30, prixPromo: 23 }
+        { id: 'm200', nom: '+200M GTA$', detail: '+200 000 000$', delai: '7 jours', prix: 30, prixPromo: 23 },
+        { id: 'm250', nom: '+250M GTA$', detail: '+250 000 000$', delai: '8 jours', prix: 36, prixPromo: 28 },
+        { id: 'argent-custom', nom: 'Montant personnalis\xe9', prix: 0, custom: true }
       ]
     },
     {
@@ -140,8 +142,10 @@ window.DKR_CATALOGUE = {
       id: 'vehicules', titre: 'Véhicules & Tenues', titreCalc: 'Véhicules & Tenues', icone: 'fa-car', unique: false,
       items: [
         { id: 'v10', nom: '10 Véhicules moddés', prix: 10, prixPromo: 8 },
+        { id: 'v20', nom: '20 Véhicules moddés', prix: 18, prixPromo: 14 },
         { id: 't5',  nom: '5 Tenues moddées',    prix: 5,  prixPromo: 4, groupe: 'tenues' },
-        { id: 't20', nom: '20 Tenues (Max)',      prix: 20, prixPromo: 15, groupe: 'tenues' }
+        { id: 't20', nom: '20 Tenues (Max)',      prix: 20, prixPromo: 15, groupe: 'tenues' },
+        { id: 'vehicules-custom', nom: 'Véhicules (nombre libre)', prix: 0, custom: true }
       ]
     }
   ],

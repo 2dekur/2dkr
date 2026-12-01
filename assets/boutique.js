@@ -46,7 +46,7 @@
         (g.be ? '<span class="bd">BE</span>' : '') + (g.vie ? '<span class="bd ok">À vie</span>' : '') + '</div></div>' +
       '<p class="mc-sub mono">' + (g.vie ? 'Licence à vie' : (dessous || 'Licence')) + '</p>' +
       '<ul class="mc-rows">' + g.items.map(m =>
-        '<li><span>' + (m.formule || 'Licence') + '</span><b>' + DKR.euros(avecCom(m.prix)) + '<small>commission et arrondi compris</small></b>' +
+        '<li><span>' + (m.formule || 'Licence') + '</span><b>' + DKR.euros(avecCom(m.prix)) + '<small>prix final</small></b>' +
         '<button type="button" class="add" data-add="' + m.id + '" aria-label="Ajouter ' + m.nom + ' au panier"><i class="fa-solid fa-cart-plus"></i> Ajouter</button></li>').join('') +
       '</ul></article>';
   }
