@@ -74,7 +74,7 @@
     const moyen = f.paiement.value;
     const cmd = {
       numero: num, email: f.email.value.trim(), discord: f.discord.value.trim(), paiement: MOYENS[moyen],
-      articles: ls.map(l => ({ nom: l.nom, prix: l.prix, qte: l.qte })), sous: k.sous, commission: k.com, reductionHalloween: k.reductionHalloween, total: k.total
+      articles: ls.map(l => ({ id: l.id, nom: l.nom, prix: l.prix, qte: l.qte })), sous: k.sous, commission: k.com, reductionHalloween: k.reductionHalloween, total: k.total
     };
     const NL = String.fromCharCode(10);
     const txt = ['🛒 Commande DekurMods ' + num, '', 'Discord : ' + cmd.discord, 'E-mail : ' + cmd.email, 'Paiement : ' + cmd.paiement, '']

@@ -10,13 +10,17 @@ const PRIX_ACTUELS = {
   // packs (nouveaux tarifs depuis 2026-10-07)
   'bronze': 8, 'argent': 13, 'or': 19, 'platine': 26, 'ultime': 70,
   // options argent
-  'm5': 2, 'm10': 3, 'm20': 5, 'm30': 7, 'm50': 10, 'm100': 18, 'm200': 30,
+  'm5': 2, 'm10': 3, 'm20': 5, 'm30': 7, 'm50': 10, 'm100': 18, 'm200': 30, 'm250': 36,
   // options niveau/stats
   'niveau': 5, 'stats': 2,
   // options véhicules/tenues
-  'v10': 10, 't5': 5, 't20': 20,
+  'v10': 10, 'v20': 18, 't5': 5, 't20': 20,
+  // livraison
+  'express': 5,
   // comptes
   'compte-complet': 22, 'compte-simple': 16,
+  // prix libres (calculatrice) : vérification manuelle obligatoire
+  'argent-custom': null, 'vehicules-custom': null,
 };
 const COMMISSION_PCT = 20;
 const ORIGINES = ['https://dekurmods.com', 'https://2dkr.pages.dev'];
@@ -26,8 +30,9 @@ const ORIGINES = ['https://dekurmods.com', 'https://2dkr.pages.dev'];
 function totalServeur(articles) {
   let total = 0;
   for (const a of articles) {
+    if (!(a.id in PRIX_ACTUELS)) return null; // ID vraiment inconnu
     const pu = PRIX_ACTUELS[a.id];
-    if (pu == null) return null;
+    if (pu == null) continue; // prix libre (calculatrice), vérification manuelle
     const qte = Math.max(1, Math.min(Number(a.qte) || 1, 99));
     total += Math.ceil(pu * qte * (1 + COMMISSION_PCT / 100));
   }
@@ -73,12 +78,14 @@ export async function onRequest({ request, env }) {
   // Vérification prix serveur — écart toléré de 1 € pour les codes promo
   const totalCalc = totalServeur(articles);
   const totalClient = Number(c.total);
-  const idInconnus = articles.filter(a => PRIX_ACTUELS[a.id] == null).map(a => a.id);
+  const idInconnus = articles.filter(a => !(a.id in PRIX_ACTUELS)).map(a => a.id);
+  const idVariables = articles.filter(a => a.id in PRIX_ACTUELS && PRIX_ACTUELS[a.id] == null);
   let alertePrix = '';
   if (totalCalc == null) {
     alertePrix = '⚠️ ID inconnu(s) : ' + idInconnus.join(', ');
-  } else if (totalClient < totalCalc - 1) {
-    alertePrix = '⚠️ Total client : ' + euros(totalClient) + ' — Minimum attendu : ' + euros(totalCalc - 1);
+  } else {
+    if (idVariables.length) alertePrix = '⚠️ Prix libre à vérifier : ' + idVariables.map(a => a.id + ' → ' + euros(a.prix)).join(', ');
+    if (totalClient < totalCalc - 1) alertePrix += (alertePrix ? '\n' : '') + '⚠️ Total client : ' + euros(totalClient) + ' — Minimum attendu : ' + euros(totalCalc - 1);
   }
 
   const fields = [
